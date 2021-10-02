@@ -139,3 +139,17 @@ Main-Class: com.appdynamics.appdtest.AppDTestMain
 ----------------------------------------------------
 
 Start Aplication/Agent
+
+
+#!/bin/bash
+
+APP_AGENT_PATH=<AppD Agent Home>/javaagent.jar
+
+REQ_PER_MIN=200
+RUN_FOR_MIN=10
+
+echo "java  -javaagent:$APP_AGENT_PATH -Dappdynamics.agent.applicationName=<Application Name> -Dappdynamics.agent.tierName=TestAppTier -Dappdynamics.agent.nodeName=TestNode1 -DreqPerMin=$REQ_PER_MIN -DrunMinutes=$RUN_FOR_MIN -jar <testagent path>/appdtest.jar"
+echo "AppD Test Application started. Should appear on the controller in a couple of minutes."
+echo "Incase of any issues, refer to logs directory of java App Server agent."
+
+echo "AppD Test Application execution completed."
